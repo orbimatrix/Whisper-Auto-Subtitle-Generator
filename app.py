@@ -45,6 +45,9 @@ model = whisper.load_model("large")
 print(f"🎧 Transcribing and Translating '{filename}'... Please wait.")
 result = model.transcribe(filename, task="translate")
 
+# Reduces memory usage by reducing search complexity
+# result = model.transcribe(filename, task="translate", beam_size=1, best_of=1)
+
 # 4. Convert to SRT Format
 def format_timestamp(seconds):
     td = timedelta(seconds=seconds)
