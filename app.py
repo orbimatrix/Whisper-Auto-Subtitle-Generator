@@ -1,4 +1,14 @@
 # @title 1. Initialize Tool (Run This First)
+
+import torch
+import gc
+
+# Force clear GPU memory
+gc.collect()
+torch.cuda.empty_cache()
+
+# Now run the rest of your code...
+print("🧹 GPU Memory Cleared!")
 # @markdown This installs OpenAI Whisper and FFmpeg. It may take 1 minute.
 import os
 import subprocess
